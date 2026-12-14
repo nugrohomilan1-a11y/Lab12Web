@@ -30,7 +30,8 @@ $routes = [
     "artikel/tambah" => __DIR__ . "/module/artikel/tambah.php",
     "artikel/ubah" => __DIR__ . "/module/artikel/ubah.php",
     "artikel/hapus" => __DIR__ . "/module/artikel/hapus.php",
-
+    "artikel/api-demo" => __DIR__ . "/module/artikel/api-demo.php",
+    
     // Route Kategori
     "kategori/index" => __DIR__ . "/module/kategori/index.php",
     "kategori/tambah" => __DIR__ . "/module/kategori/tambah.php",
@@ -43,6 +44,8 @@ $routes = [
 
     // Route Dashboard
     "dashboard/index" => __DIR__ . "/module/dashboard/index.php"
+
+
 
 ];
 
