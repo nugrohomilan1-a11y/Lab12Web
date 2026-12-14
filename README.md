@@ -67,26 +67,14 @@ api/artikel.php?id=1
 
 Data artikel dikirim menggunakan format JSON dengan field:
 
-```json
-{
-  "judul": "Belajar REST API",
-  "kategori": "Pemrograman Web",
-  "status": "Publikasi",
-  "isi": "Mempelajari metode REST API."
-}
-```
+<img width="359" height="232" alt="Screenshot 2026-12-14 153525" src="https://github.com/user-attachments/assets/30d3641e-4943-4ce5-a56e-555b31e78e21" />
+
 
 ## Format Response
 
 Contoh response ketika data berhasil diambil:
 
-```json
-{
-  "success": true,
-  "message": "Data artikel berhasil diambil",
-  "data": []
-}
-```
+<img width="329" height="176" alt="Screenshot 2026-12-14 155927" src="https://github.com/user-attachments/assets/a058f4a5-b474-4424-b97e-9cca9daf9fbc" />
 
 Response berisi status keberhasilan, pesan, dan data artikel.
 
