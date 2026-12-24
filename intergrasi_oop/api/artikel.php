@@ -8,6 +8,7 @@ require_once __DIR__ . '/../class/Database.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
+// Fungsi untuk menghasilkan respons JSON
 function responseJSON($success, $message, $data = null, $status = 200)
 {
     http_response_code($status);
@@ -36,14 +37,20 @@ try {
 
     if ($method === 'GET') {
 
-        $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+        // Jika parameter ID tersedia
+        if (isset($_GET['id'])) {
 
-        if ($id !== null && $id !== false) {
+            $id = filter_var(
+                $_GET['id'],
+                FILTER_VALIDATE_INT
+            );
 
-            if (!$id || $id < 1) {
+            // Validasi ID
+            if ($id === false || $id < 1) {
                 responseJSON(false, 'ID tidak valid', null, 400);
             }
 
+            // Mengambil artikel berdasarkan ID
             $artikel = $db->getArtikel($id);
 
             if (!$artikel) {
@@ -53,6 +60,7 @@ try {
             responseJSON(true, 'Data artikel ditemukan', $artikel);
         }
 
+        // Mengambil semua artikel
         $data = $db->getAllArtikel();
 
         responseJSON(true, 'Data artikel berhasil diambil', $data);
@@ -88,9 +96,12 @@ try {
         $status = trim($input['status'] ?? '');
         $isi = trim($input['isi'] ?? '');
 
-        if ($judul === '' || $kategori === '' ||
-            $status === '' || $isi === '') {
-
+        if (
+            $judul === '' ||
+            $kategori === '' ||
+            $status === '' ||
+            $isi === ''
+        ) {
             responseJSON(false, 'Semua data wajib diisi', null, 400);
         }
 
@@ -113,7 +124,7 @@ try {
             FILTER_VALIDATE_INT
         );
 
-        if (!$id || $id < 1) {
+        if ($id === false || $id === null || $id < 1) {
             responseJSON(false, 'ID tidak valid', null, 400);
         }
 
@@ -124,8 +135,6 @@ try {
         }
 
         // PUT mengganti seluruh data
-        // PATCH hanya mengganti data yang dikirim
-
         if ($method === 'PUT') {
 
             $judul = trim($input['judul'] ?? '');
@@ -135,6 +144,7 @@ try {
 
         } else {
 
+            // PATCH hanya mengganti data yang dikirim
             $judul = trim($input['judul'] ?? $artikel['judul']);
             $kategori = trim($input['kategori'] ?? $artikel['kategori']);
             $status = trim($input['status'] ?? $artikel['status']);
@@ -142,9 +152,12 @@ try {
 
         }
 
-        if ($judul === '' || $kategori === '' ||
-            $status === '' || $isi === '') {
-
+        if (
+            $judul === '' ||
+            $kategori === '' ||
+            $status === '' ||
+            $isi === ''
+        ) {
             responseJSON(false, 'Semua data wajib diisi', null, 400);
         }
 
@@ -172,7 +185,7 @@ try {
             FILTER_VALIDATE_INT
         );
 
-        if (!$id || $id < 1) {
+        if ($id === false || $id === null || $id < 1) {
             responseJSON(false, 'ID tidak valid', null, 400);
         }
 
@@ -201,3 +214,5 @@ try {
 
     responseJSON(false, 'Terjadi kesalahan pada server', null, 500);
 }
+
+?>
